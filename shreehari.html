@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Shri Hari — पार्सल ऑर्डर</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --marigold:#E8871B;
+    --marigold-light:#F6A623;
+    --marigold-deep:#C96A0E;
+    --cream:#FBF3E3;
+    --card:#FCF6E8;
+    --brown-dark:#3E2415;
+    --brown:#6B4226;
+    --maroon:#8B1E3F;
+    --maroon-dark:#6E1731;
+    --gold:#C9A227;
+    --green:#3B7A3B;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--brown-dark);
+    font-family:'Mukta',sans-serif;
+    padding-bottom:90px;
+  }
+  h1,h2,h3{font-family:'Yatra One',cursive; margin:0;}
+  .en{font-family:'Poppins',sans-serif;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,var(--marigold-light),var(--marigold) 55%,var(--marigold-deep));
+    padding:38px 20px 46px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:radial-gradient(circle at 15% 20%, rgba(255,255,255,0.10) 0 40px, transparent 41px),
+                      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.10) 0 55px, transparent 56px),
+                      radial-gradient(circle at 90% 85%, rgba(255,255,255,0.08) 0 60px, transparent 61px),
+                      radial-gradient(circle at 8% 88%, rgba(255,255,255,0.08) 0 45px, transparent 46px);
+    pointer-events:none;
+  }
+  .hero-arch{
+    position:relative;
+    z-index:1;
+    background:var(--card);
+    max-width:420px;
+    margin:0 auto;
+    padding:28px 20px 22px;
+    border-radius:110px 110px 18px 18px;
+    border:3px solid var(--gold);
+  }
+  .hero-arch .eng-label{
+    font-family:'Poppins',sans-serif;
+    letter-spacing:3px;
+    font-size:12px;
+    color:var(--maroon);
+    font-weight:600;
+  }
+  .hero-arch h1{
+    font-size:40px;
+    color:var(--brown-dark);
+    margin:4px 0 8px;
+  }
+  .hero-arch .hindi-name{
+    font-family:'Mukta',sans-serif;
+    font-weight:700;
+    font-size:20px;
+    color:var(--maroon);
+  }
+  .hero-tag{
+    margin-top:14px;
+    font-size:14px;
+    color:var(--brown);
+  }
+  .hero-badges{
+    margin-top:16px;
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .badge{
+    background:rgba(255,255,255,0.85);
+    color:var(--maroon-dark);
+    font-size:12px;
+    font-weight:600;
+    padding:6px 12px;
+    border-radius:20px;
+    border:1px solid var(--gold);
+  }
+  .hero-phone{
+    margin-top:14px;
+    font-family:'Poppins',sans-serif;
+    font-size:13px;
+    color:#fff;
+  }
+
+  /* ---------- Menu ---------- */
+  .menu-wrap{max-width:520px; margin:0 auto; padding:26px 16px 10px;}
+  .category{margin-bottom:30px;}
+  .category-title{
+    text-align:center;
+    font-size:22px;
+    color:var(--maroon);
+    font-weight:700;
+    position:relative;
+    padding-bottom:8px;
+  }
+  .category-title::after{
+    content:"";
+    display:block;
+    width:110px;
+    margin:6px auto 0;
+    border-bottom:2px dotted var(--gold);
+  }
+  .item-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--card);
+    border:1px solid #EFE0BE;
+    border-radius:12px;
+    padding:12px 14px;
+    margin-top:10px;
+  }
+  .item-name{font-size:15.5px; font-weight:500; color:var(--brown-dark);}
+  .item-price{
+    font-family:'Poppins',sans-serif;
+    font-size:13.5px;
+    color:var(--maroon);
+    font-weight:600;
+    margin-left:10px;
+    white-space:nowrap;
+  }
+  .item-right{display:flex; align-items:center; gap:10px;}
+  .qty-controls{display:flex; align-items:center; gap:8px;}
+  .qty-btn{
+    width:26px;height:26px;border-radius:50%;
+    border:1px solid var(--maroon);
+    background:#fff; color:var(--maroon);
+    font-size:16px; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .qty-num{min-width:16px; text-align:center; font-family:'Poppins',sans-serif; font-weight:600; font-size:14px;}
+  .add-btn{
+    background:var(--maroon);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    padding:6px 14px;
+    font-family:'Poppins',sans-serif;
+    font-weight:600;
+    font-size:12.5px;
+    cursor:pointer;
+  }
+  .add-btn:active{transform:scale(0.96);}
+
+  /* ---------- Cart bar ---------- */
+  .cart-bar{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    background:var(--maroon-dark);
+    color:#fff;
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    padding:13px 18px;
+    font-family:'Poppins',sans-serif;
+    z-index:50;
+  }
+  .cart-bar.show{display:flex;}
+  .cart-bar .count{font-size:13px; opacity:0.85;}
+  .cart-bar .total{font-size:16px; font-weight:600;}
+  .cart-bar button{
+    background:var(--marigold-light);
+    color:var(--brown-dark);
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    font-weight:600;
+    font-family:'Poppins',sans-serif;
+    font-size:14px;
+    cursor:pointer;
+  }
+
+  /* ---------- Checkout overlay ---------- */
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(62,36,21,0.55);
+    display:none;
+    align-items:flex-end;
+    justify-content:center;
+    z-index:100;
+  }
+  .overlay.show{display:flex;}
+  .sheet{
+    background:var(--cream);
+    width:100%;
+    max-width:520px;
+    max-height:88vh;
+    overflow-y:auto;
+    border-radius:22px 22px 0 0;
+    padding:20px 20px 26px;
+  }
+  .sheet h2{
+    font-size:22px; color:var(--maroon); text-align:center; margin-bottom:14px;
+  }
+  .sheet-close{
+    display:block;
+    margin:0 auto 10px;
+    width:40px; height:4px;
+    background:var(--gold);
+    border-radius:2px;
+    border:none;
+  }
+  .cart-item{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:8px 0;
+    border-bottom:1px solid #EFE0BE;
+    font-size:14px;
+  }
+  .cart-item .rm{
+    color:var(--maroon); font-family:'Poppins',sans-serif;
+    font-size:12px; cursor:pointer; text-decoration:underline; background:none; border:none; padding:0;
+  }
+  .cart-total-row{
+    display:flex; justify-content:space-between;
+    font-family:'Poppins',sans-serif; font-weight:600;
+    font-size:16px; padding:12px 0;
+  }
+  .form-group{margin-top:14px;}
+  .form-group label{
+    display:block; font-family:'Poppins',sans-serif; font-size:12.5px;
+    font-weight:600; color:var(--brown); margin-bottom:5px;
+  }
+  .form-group input, .form-group textarea{
+    width:100%;
+    border:1px solid #D8C79A;
+    border-radius:8px;
+    padding:10px 12px;
+    font-family:'Mukta',sans-serif;
+    font-size:14.5px;
+    background:#fff;
+  }
+  .toggle-row{display:flex; gap:10px;}
+  .toggle-btn{
+    flex:1;
+    text-align:center;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid var(--maroon);
+    color:var(--maroon);
+    font-family:'Poppins',sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    cursor:pointer;
+    background:#fff;
+  }
+  .toggle-btn.active{background:var(--maroon); color:#fff;}
+  .pay-row{display:flex; gap:10px;}
+  .pay-btn{
+    flex:1; text-align:center; padding:10px;
+    border-radius:8px; border:1px solid var(--gold);
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:13.5px;
+    cursor:pointer; background:#fff; color:var(--brown-dark);
+  }
+  .pay-btn.active{background:var(--marigold-light); border-color:var(--marigold-deep);}
+  .whatsapp-btn{
+    margin-top:20px;
+    width:100%;
+    background:#3B7A3B;
+    color:#fff;
+    border:none;
+    padding:14px;
+    border-radius:10px;
+    font-family:'Poppins',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+  }
+  .hint{font-size:11.5px; color:var(--brown); text-align:center; margin-top:8px; font-family:'Poppins',sans-serif;}
+  .empty-msg{text-align:center; padding:30px 0; color:var(--brown); font-family:'Poppins',sans-serif; font-size:14px;}
+
+  .footer-note{
+    max-width:420px;
+    margin:10px auto 30px;
+    text-align:center;
+    padding:22px 20px;
+    border-top:2px dotted var(--gold);
+  }
+  .footer-line{
+    font-weight:600;
+    color:var(--maroon);
+    font-size:15px;
+    margin:0 0 12px;
+  }
+  .footer-addr{
+    font-family:'Poppins',sans-serif;
+    font-size:13px;
+    color:var(--brown);
+    margin:4px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-arch">
+    <div class="eng-label">HOTEL</div>
+    <h1>Shri Hari</h1>
+    <div class="hindi-name">श्री हरी</div>
+    <div class="hero-tag">घर बैठे पार्सल मंगाएं — अपना ऑर्डर तैयार करें और WhatsApp पर भेजें</div>
+    <div class="hero-badges">
+      <span class="badge">🛵 Delivery (+₹30)</span>
+      <span class="badge">🥡 Pickup</span>
+    </div>
+  </div>
+  <div class="hero-phone">ऑर्डर के लिए कॉल करें: 9009943111</div>
+</div>
+
+<div class="menu-wrap" id="menuWrap"></div>
+
+<div class="footer-note">
+  <p class="footer-line">समय पर जो उपलब्ध रहेगा, वही मिलेगा।</p>
+  <p class="footer-addr">📍 मांगोद–मनावर रोड, अमझेरा</p>
+  <p class="footer-addr">📞 +91 9009943111</p>
+</div>
+
+<div class="cart-bar" id="cartBar">
+  <div>
+    <div class="count" id="cartCount">0 items</div>
+    <div class="total" id="cartTotal">₹0</div>
+  </div>
+  <button onclick="openSheet()">View order</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this) closeSheet()">
+  <div class="sheet">
+    <button class="sheet-close" onclick="closeSheet()" aria-label="Close"></button>
+    <h2>आपका ऑर्डर</h2>
+    <div id="cartList"></div>
+    <div class="cart-total-row" style="font-weight:400; font-size:14px;"><span>Subtotal</span><span id="sheetSubtotal">₹0</span></div>
+    <div class="cart-total-row" id="deliveryChargeRow" style="font-weight:400; font-size:14px;"><span>Delivery charge</span><span>₹30</span></div>
+    <div class="cart-total-row"><span>Total</span><span id="sheetTotal">₹0</span></div>
+
+    <div class="form-group">
+      <label>Order type</label>
+      <div class="toggle-row">
+        <div class="toggle-btn active" id="deliveryBtn" onclick="setOrderType('delivery')">🛵 Delivery</div>
+        <div class="toggle-btn" id="pickupBtn" onclick="setOrderType('pickup')">🥡 Pickup</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>आपका नाम / Name</label>
+      <input type="text" id="custName" placeholder="जैसे: राजेश शर्मा">
+    </div>
+
+    <div class="form-group">
+      <label>मोबाइल नंबर / Phone</label>
+      <input type="tel" id="custPhone" placeholder="10 अंकों का मोबाइल नंबर">
+    </div>
+
+    <div class="form-group" id="addressGroup">
+      <label>डिलीवरी पता / Address</label>
+      <textarea id="custAddress" rows="2" placeholder="घर नं., गली, मोहल्ला, लैंडमार्क"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>विशेष निर्देश (वैकल्पिक) / Notes</label>
+      <textarea id="custNotes" rows="2" placeholder="जैसे: कम तीखा, प्याज नहीं"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>भुगतान का तरीका / Payment</label>
+      <div class="pay-row">
+        <div class="pay-btn active" id="codBtn" onclick="setPayment('COD')">💵 Cash on delivery</div>
+        <div class="pay-btn" id="upiBtn" onclick="setPayment('UPI')">📱 UPI</div>
+      </div>
+    </div>
+
+    <a class="whatsapp-btn" id="upiBtnEl" style="display:none;background:#5F259F;text-decoration:none;text-align:center;" href="#" onclick="return prepUpiClick()">📱 Pay ₹<span id="upiAmt">0</span> with UPI</a>
+    <button class="whatsapp-btn" onclick="sendOrder()">WhatsApp पर ऑर्डर भेजें</button>
+    <div class="hint" id="upiHint" style="display:none;">बटन UPI ऐप (PhonePe/GPay/Paytm) खोलेगा। भुगतान के बाद ऑर्डर पक्का करने के लिए नीचे WhatsApp बटन दबाएं।</div>
+    <div class="hint">बटन दबाते ही WhatsApp खुलेगा और आपका पूरा ऑर्डर तैयार मिलेगा — बस भेज दें।</div>
+  </div>
+</div>
+
+<script>
+const MENU = [
+  { cat:"चटपटी शुरुआत", items:[
+    ["पापड़ रोस्टेड / फ्राई",20],["मसाला पापड़",30],["पीनट चाट",79],
+    ["चना रोस्ट",99],["फ्रेंच फ्राइज",99],["पेरी पेरी फ्राइज",99]
+  ]},
+  { cat:"छाछ और सलाद", items:[
+    ["छाछ",20],["लस्सी",55],["सादा दही",60],
+    ["बूंदी रायता",70],["ऑनियन सलाद",25],["ग्रीन सलाद",49]
+  ]},
+  { cat:"पनीर की पेशकश", items:[
+    ["मटर पनीर",189],["बटर पनीर",199],["बटर पनीर मसाला",199],["शाही पनीर",199],
+    ["कढ़ाई पनीर",199],["हांडी पनीर",189],["पालक पनीर",169],["पनीर पसंदा",189],
+    ["लहसुनी पालक",159],["मलाई कोफ्ता",189],["काजू करी",209],["काजू पनीर",219],
+    ["पनीर अंगारा",220],["श्री हरी स्पेशल",250]
+  ]},
+  { cat:"देसी तड़का", items:[
+    ["दाल फ्राई",109],["दाल तड़का",119],["दाल खट्टी मीठी",119],["दाल लहसुनी",119]
+  ]},
+  { cat:"रसोई की रौनक", items:[
+    ["कढ़ी पकोड़ा",99],["दही तड़का",99],["मिक्स वेज",159],["वेज कोल्हापुरी",159],
+    ["सेव टमाटर",119],["सेव भाजी",119],["सेव दूध",125],["चना मसाला",139],
+    ["आलू गोभी",120],["दम आलू",149],["जीरा आलू",99],["आलू टमाटर",99],
+    ["आलू मटर",99],["भिंडी मसाला",109]
+  ]},
+  { cat:"चावल की महफ़िल", items:[
+    ["सादा राइस",99],["जीरा राइस",109],["मसाला राइस",119],["पुलाव",139],["बटर खिचड़ी",119]
+  ]},
+  { cat:"तंदूर का खज़ाना", items:[
+    ["तंदूरी रोटी",12],["घी रोटी",16],["मिस्सी रोटी",25],["लच्छा पराठा",29],
+    ["सादा नान",35],["बटर नान",39],["आलू पराठा",59]
+  ]}
+];
+
+const RESTAURANT_PHONE = "919009943111";
+const UPI_VPA = "khushkhandelwal99@okaxis";
+const UPI_PAYEE_NAME = "Hotel Shri Hari";
+const DELIVERY_CHARGE = 30;
+let cart = {};
+let orderType = "delivery";
+let payment = "COD";
+
+function getFinalTotal(){
+  const {total} = cartCountTotal();
+  return total + (orderType==="delivery" ? DELIVERY_CHARGE : 0);
+}
+
+function renderMenu(){
+  const wrap = document.getElementById("menuWrap");
+  wrap.innerHTML = MENU.map(sec => `
+    <div class="category">
+      <div class="category-title">${sec.cat}</div>
+      ${sec.items.map(([name,price]) => {
+        const key = name;
+        return `
+        <div class="item-row">
+          <div>
+            <div class="item-name">${name}</div>
+          </div>
+          <div class="item-right">
+            <span class="item-price">₹${price}</span>
+            <div id="ctrl-${cssKey(key)}"></div>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+  `).join("");
+  MENU.forEach(sec => sec.items.forEach(([name,price]) => renderControl(name, price)));
+}
+
+function cssKey(name){
+  return name.split("").map(c=>c.charCodeAt(0)).join("_");
+}
+
+function renderControl(name, price){
+  const el = document.getElementById("ctrl-"+cssKey(name));
+  const qty = cart[name] ? cart[name].qty : 0;
+  if(qty === 0){
+    el.innerHTML = `<button class="add-btn" onclick="addItem('${escapeJs(name)}', ${price})">Add</button>`;
+  } else {
+    el.innerHTML = `
+      <div class="qty-controls">
+        <button class="qty-btn" onclick="decItem('${escapeJs(name)}')">−</button>
+        <span class="qty-num">${qty}</span>
+        <button class="qty-btn" onclick="addItem('${escapeJs(name)}', ${price})">+</button>
+      </div>`;
+  }
+}
+
+function escapeJs(s){ return s.replace(/'/g,"\\'"); }
+
+function addItem(name, price){
+  if(!cart[name]) cart[name] = {price:price, qty:0};
+  cart[name].qty++;
+  renderControl(name, price);
+  updateCartBar();
+}
+function decItem(name){
+  if(!cart[name]) return;
+  cart[name].qty--;
+  const price = cart[name].price;
+  if(cart[name].qty <= 0) delete cart[name];
+  renderControl(name, price);
+  updateCartBar();
+  renderCartList();
+}
+
+function cartCountTotal(){
+  let count=0, total=0;
+  Object.values(cart).forEach(v => { count += v.qty; total += v.qty*v.price; });
+  return {count,total};
+}
+
+function updateCartBar(){
+  const {count,total} = cartCountTotal();
+  const bar = document.getElementById("cartBar");
+  if(count>0){
+    bar.classList.add("show");
+    document.getElementById("cartCount").textContent = count + " items";
+    document.getElementById("cartTotal").textContent = "₹"+total;
+  } else {
+    bar.classList.remove("show");
+  }
+}
+
+function renderCartList(){
+  const list = document.getElementById("cartList");
+  const entries = Object.entries(cart);
+  if(entries.length === 0){
+    list.innerHTML = `<div class="empty-msg">आपकी कार्ट खाली है</div>`;
+  } else {
+    list.innerHTML = entries.map(([name,v]) => `
+      <div class="cart-item">
+        <span>${name} × ${v.qty}</span>
+        <span>₹${v.qty*v.price} <button class="rm" onclick="removeItem('${escapeJs(name)}')">हटाएं</button></span>
+      </div>
+    `).join("");
+  }
+  const total = getFinalTotal();
+  const {total:subtotal} = cartCountTotal();
+  document.getElementById("sheetSubtotal").textContent = "₹"+subtotal;
+  document.getElementById("deliveryChargeRow").style.display = orderType==="delivery" ? "flex" : "none";
+  document.getElementById("sheetTotal").textContent = "₹"+total;
+  if(payment==="UPI") document.getElementById("upiAmt").textContent = total;
+}
+
+function removeItem(name){
+  delete cart[name];
+  updateCartBar();
+  renderCartList();
+  MENU.forEach(sec => sec.items.forEach(([n,p]) => { if(n===name) renderControl(n,p); }));
+}
+
+function openSheet(){
+  renderCartList();
+  document.getElementById("overlay").classList.add("show");
+}
+function closeSheet(){
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function setOrderType(type){
+  orderType = type;
+  document.getElementById("deliveryBtn").classList.toggle("active", type==="delivery");
+  document.getElementById("pickupBtn").classList.toggle("active", type==="pickup");
+  document.getElementById("addressGroup").style.display = type==="delivery" ? "block" : "none";
+  renderCartList();
+}
+function setPayment(p){
+  payment = p;
+  document.getElementById("codBtn").classList.toggle("active", p==="COD");
+  document.getElementById("upiBtn").classList.toggle("active", p==="UPI");
+  const upiBtnEl = document.getElementById("upiBtnEl");
+  const upiHint = document.getElementById("upiHint");
+  if(p==="UPI"){
+    const total = getFinalTotal();
+    document.getElementById("upiAmt").textContent = total;
+    upiBtnEl.style.display = "block";
+    upiHint.style.display = "block";
+  } else {
+    upiBtnEl.style.display = "none";
+    upiHint.style.display = "none";
+  }
+}
+
+function prepUpiClick(){
+  const {count} = cartCountTotal();
+  if(count===0){ alert("कृपया पहले कुछ आइटम चुनें।"); return false; }
+  const total = getFinalTotal();
+  const name = document.getElementById("custName").value.trim();
+  const note = "Shri Hari order" + (name ? " - " + name : "");
+  const url = `upi://pay?pa=${encodeURIComponent(UPI_VPA)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${total}&cu=INR&tn=${encodeURIComponent(note)}`;
+  document.getElementById("upiBtnEl").setAttribute("href", url);
+  return true;
+}
+
+function sendOrder(){
+  const {count,total:subtotal} = cartCountTotal();
+  if(count===0){ alert("कृपया पहले कुछ आइटम चुनें।"); return; }
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const address = document.getElementById("custAddress").value.trim();
+  const notes = document.getElementById("custNotes").value.trim();
+
+  if(!name){ alert("कृपया अपना नाम लिखें।"); return; }
+  if(!phone || phone.length < 10){ alert("कृपया सही मोबाइल नंबर लिखें।"); return; }
+  if(orderType==="delivery" && !address){ alert("कृपया डिलीवरी पता लिखें।"); return; }
+
+  const finalTotal = getFinalTotal();
+  let msg = "नमस्ते Hotel Shri Hari, मैं ऑर्डर करना चाहता/चाहती हूँ:\n\n";
+  Object.entries(cart).forEach(([n,v]) => {
+    msg += `${n} × ${v.qty} = ₹${v.qty*v.price}\n`;
+  });
+  msg += `\nSubtotal: ₹${subtotal}\n`;
+  if(orderType==="delivery") msg += `Delivery charge: ₹${DELIVERY_CHARGE}\n`;
+  msg += `Total: ₹${finalTotal}\n\n`;
+  msg += `नाम: ${name}\nफोन: ${phone}\n`;
+  msg += orderType==="delivery" ? `डिलीवरी पता: ${address}\n` : `पिकअप से लूँगा/लूँगी\n`;
+  if(notes) msg += `निर्देश: ${notes}\n`;
+  msg += `भुगतान: ${payment==="COD" ? "Cash on delivery" : "UPI"}`;
+
+  const url = `https://wa.me/${RESTAURANT_PHONE}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank");
+}
+
+renderMenu();
+</script>
+</body>
+</html>
